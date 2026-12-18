@@ -1,0 +1,17 @@
+{
+  "name": "codebase-for-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference package for optimizing a codebase for coding agents",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/**/*.test.ts",
+    "check": "node --experimental-strip-types --check src/index.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
