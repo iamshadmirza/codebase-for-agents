@@ -24,7 +24,8 @@ Scripts and layout in `package.json` are the source of truth. Do not invent comm
 | Path | Role |
 | --- | --- |
 | `AGENTS.md` | Entry point + maintenance rule |
-| `docs/` | Glossary, context map, tests, review, anti-patterns, runbook, [ADRs](docs/adr/README.md) |
+| `GLOSSARY.md` | Domain language |
+| `docs/` | Context map, tests, review, anti-patterns, runbook, [ADRs](docs/adr/README.md) |
 | `src/index.ts` | Public package entry (outsiders import here only) |
 | `src/accounts/` | Private domain modules |
 | `src/_generated/` | Do not touch |

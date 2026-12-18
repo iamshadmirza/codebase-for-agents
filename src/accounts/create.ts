@@ -1,5 +1,6 @@
 import { AccountError } from "./errors.ts";
 import { maxDisplayNameLength, requireCreateAllowed } from "./limits.ts";
+import { putAccount } from "./store.ts";
 
 export type CreateAccountInput = {
   displayName: string;
@@ -15,7 +16,7 @@ let nextId = 1;
 
 /**
  * Creates an account at the package seam.
- * Why here: registration for “create” stays in this module; limits live in limits.ts.
+ * Why here: registration for “create” stays in this module; gates live in limits.ts.
  */
 export function createAccount(input: CreateAccountInput): Account {
   requireCreateAllowed(input.apiKey ?? process.env.ACCOUNT_API_KEY);
@@ -32,5 +33,7 @@ export function createAccount(input: CreateAccountInput): Account {
   }
 
   const id = `acct_${nextId++}`;
-  return { id, displayName: name };
+  const account = { id, displayName: name };
+  putAccount(account);
+  return account;
 }

@@ -1,9 +1,7 @@
-# ADR 0002: Shared create-gate module
+# Shared create-gate module
 
-Keep `requireCreateAllowed` in `src/accounts/limits.ts` as the single create-allowed check. Callers import it and never paste the gate.
+“Is creation allowed” lives in one module (`limits`). Callers import that check; they never paste it.
 
-**Why:** Duplicated inline checks create multiple truths agents will patch separately (whack-a-mole / multiple-truths failure modes).
+**Why:** Copying the gate into every create path creates multiple truths. Agents then patch one copy and miss the others.
 
 **Status:** Accepted.
-
-**Grilling:** Q1 → D1 (questioner + answerer agents).

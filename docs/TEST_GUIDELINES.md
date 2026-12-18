@@ -9,7 +9,7 @@
 ## How to cover
 
 * Call the **public entry** (`createAccount` from `src/index.ts` or the same export path tests use).
-* Expected values come from the documented contract (`docs/GLOSSARY.md`, `limits.ts`), not by re-reading private implementation into the assert.
+* Expected values come from the documented contract (`GLOSSARY.md`, `limits.ts`), not by re-reading private implementation into the assert.
 * Mock only at system boundaries (env). Do not mock `limits.ts` from create tests.
 
 ## What not to test

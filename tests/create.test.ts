@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { AccountError, createAccount } from "../src/index.ts";
+import { resetAccountsForTests } from "../src/accounts/store.ts";
 
 const previousKey = process.env.ACCOUNT_API_KEY;
 
 afterEach(() => {
+  resetAccountsForTests();
   if (previousKey === undefined) {
     delete process.env.ACCOUNT_API_KEY;
   } else {
